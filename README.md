@@ -4,13 +4,13 @@
 
 Connect to your hosts, work in the terminal, and transfer files from one workspace. This repository is the public home for TermTo downloads, release notes, and preview feedback.
 
-[Download Preview 1](https://github.com/dotnesia/TermTo-releases/releases/tag/v0.42.0-preview.1) · [All releases](https://github.com/dotnesia/TermTo-releases/releases) · [Report an issue](https://github.com/dotnesia/TermTo-releases/issues/new)
+[Download Preview 1](https://github.com/dotnesia/TermTo-releases/releases/tag/v0.43.0-preview.1) · [All releases](https://github.com/dotnesia/TermTo-releases/releases) · [Report an issue](https://github.com/dotnesia/TermTo-releases/issues/new)
 
 > **Preview channel:** These builds are available for testing. Compatibility checks and production distribution signing are still in progress. Keep encrypted backups of important vault data.
 
 ## Download
 
-**Current preview: `v0.42.0-preview.1`** · Published December 11, 2026
+**Current preview: `v0.43.0-preview.1`** · Published December 11, 2026
 
 | Platform | Package | Requirements |
 | --- | --- | --- |
@@ -48,7 +48,15 @@ This build is ad-hoc signed and **not notarized**. macOS may block opening it by
 
 The APK uses a dedicated preview signing certificate and the application ID `dev.termto.termto_client.preview`. It can coexist with the regular app; you do not need to uninstall the regular app.
 
+## What’s new in this preview
+
+Replacing a server or device at the same IP address is simpler. When its SSH key changes, the blocked connection shows the saved and new fingerprints with **Keep blocked** or **Replace key and reconnect**. Replacement requires independent fingerprint verification and your vault password; it never accepts a changed key automatically.
+
+This preview reconnects through a fresh verified handshake after replacement. Read the [release notes][release] for scope and remaining validation limits.
+
 ## Preview data and updates
+
+On Android, install over the previous preview to retain its data: the same application ID and signing certificate are used, with a higher version code. An upgrade from preview 0.42 with a synthetic vault was verified on an isolated emulator. For desktop ZIP updates, close the old app and extract the new package into a fresh folder.
 
 Preview builds use a separate `preview-vault` directory. Regular vault data is not opened or imported automatically. Android and macOS also use separate preview application identifiers.
 
@@ -61,19 +69,19 @@ Download [SHA256SUMS.txt][checksums] from the **same release** as your package. 
 **Windows · PowerShell**
 
 ```powershell
-Get-FileHash .\TermTo-0.42.0-preview.1-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\TermTo-0.43.0-preview.1-windows-x64.zip -Algorithm SHA256
 ```
 
 **macOS · Terminal**
 
 ```sh
-shasum -a 256 TermTo-0.42.0-preview.1-macos-arm64.zip
+shasum -a 256 TermTo-0.43.0-preview.1-macos-arm64.zip
 ```
 
 **Linux · Terminal, for the Android APK**
 
 ```sh
-sha256sum TermTo-0.42.0-preview.1-android-arm64.apk
+sha256sum TermTo-0.43.0-preview.1-android-arm64.apk
 ```
 
 The complete hash must match; letter case does not matter. If it differs, do not install that file. A checksum verifies file integrity; it does not replace platform code signing.
@@ -82,9 +90,9 @@ The complete hash must match; letter case does not matter. If it differs, do not
 
 These are release-mode builds. Verification for this preview included:
 
-- **Windows and macOS:** extracted-package checks, native-library integration tests, and application process startup.
-- **Android:** APK signature and native-library alignment checks, installation and launch on an isolated ARM64 emulator, and creation of a synthetic encrypted vault.
-- **Shared application:** 355 Flutter tests passed; static analysis passed.
+- **Windows and macOS:** extracted-package checks, three native-library integration tests per desktop (including host-key replacement through real SSH), and application process startup.
+- **Android:** APK signature and native-library alignment checks, installation and an in-place preview upgrade on an isolated ARM64 emulator, with successful unlock of a vault created by the previous preview.
+- **Shared application:** 361 Flutter tests passed; static analysis passed.
 
 Full desktop interaction, physical-device testing, clean-machine installation, and broader filesystem/server compatibility remain open. See the [release notes][release] and [BUILD_INFO.json][build-info] for the exact validation scope and signing information.
 
@@ -113,10 +121,10 @@ Preview availability does not imply production readiness or complete feature par
 
 Application source development is maintained separately. These packages are built manually; no CI workflow is configured.
 
-[release]: https://github.com/dotnesia/TermTo-releases/releases/tag/v0.42.0-preview.1
-[windows]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.42.0-preview.1/TermTo-0.42.0-preview.1-windows-x64.zip
-[macos]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.42.0-preview.1/TermTo-0.42.0-preview.1-macos-arm64.zip
-[android]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.42.0-preview.1/TermTo-0.42.0-preview.1-android-arm64.apk
-[checksums]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.42.0-preview.1/SHA256SUMS.txt
-[build-info]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.42.0-preview.1/BUILD_INFO.json
-[notices]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.42.0-preview.1/THIRD_PARTY_NOTICES.txt
+[release]: https://github.com/dotnesia/TermTo-releases/releases/tag/v0.43.0-preview.1
+[windows]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.43.0-preview.1/TermTo-0.43.0-preview.1-windows-x64.zip
+[macos]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.43.0-preview.1/TermTo-0.43.0-preview.1-macos-arm64.zip
+[android]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.43.0-preview.1/TermTo-0.43.0-preview.1-android-arm64.apk
+[checksums]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.43.0-preview.1/SHA256SUMS.txt
+[build-info]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.43.0-preview.1/BUILD_INFO.json
+[notices]: https://github.com/dotnesia/TermTo-releases/releases/download/v0.43.0-preview.1/THIRD_PARTY_NOTICES.txt
